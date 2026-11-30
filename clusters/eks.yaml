@@ -1,0 +1,31 @@
+# Site B (standby): EKS in eu-west-1, created with eksctl (see clusters/eks-up.sh).
+# Nodes sit in public subnets and the NAT gateway is off: that saves about $1/day, and each
+# node's public IP is the source address Site A sees for replication traffic.
+# Pick a Kubernetes version in standard support ($0.10/h); extended support costs $0.60/h.
+# eksctl uses its default version if you leave "version" out; check it with
+# `eksctl utils describe-cluster-versions` or the EKS console.
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: site-b
+  region: eu-west-1
+iam:
+  withOIDC: true
+vpc:
+  nat:
+    gateway: Disable
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: aws-ebs-csi-driver        # without it, database volumes stay Pending
+    wellKnownPolicies:
+      ebsCSIController: true
+managedNodeGroups:
+  - name: ng
+    instanceType: t3.medium
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 2
+    volumeSize: 20
+    privateNetworking: false

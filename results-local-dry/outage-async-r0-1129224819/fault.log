@@ -1,0 +1,6 @@
+1795992657.819 FAULT_START outage
+networkchaos.chaos-mesh.org "baseline-wan" deleted from bank namespace
+networkchaos.chaos-mesh.org/outage created
+cluster.postgresql.cnpg.io/pg-a annotated
+deployment.apps/payment scaled
+1795992838.908 FAULT_END outage

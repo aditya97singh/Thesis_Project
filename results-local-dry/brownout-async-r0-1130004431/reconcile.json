@@ -1,0 +1,9 @@
+{
+  "run": "brownout-async-r0-1130004431",
+  "acked": 6001,
+  "lost": 0,
+  "duplicates": 0,
+  "unbalanced_accounts": 0,
+  "stored_not_acked": 0,
+  "only_on_other_site": null
+}

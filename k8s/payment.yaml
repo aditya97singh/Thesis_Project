@@ -1,0 +1,28 @@
+# chaos-multi-region on one site. Applied to both sites; Site B is scaled to 0 until failover.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payment, namespace: bank}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: payment}}
+  template:
+    metadata: {labels: {app: payment}}
+    spec:
+      containers:
+        - name: payment
+          image: __IMAGE__
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: DB_HOST, value: bank-db}
+            - {name: DB_NAME, value: payments}
+            - {name: DB_USER, valueFrom: {secretKeyRef: {name: pg-a-app, key: username}}}
+            - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: pg-a-app, key: password}}}
+            - {name: IDEMPOTENCY, value: "on"}
+          resources:
+            requests: {memory: 128Mi, cpu: 100m}
+            limits: {memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 2
+            failureThreshold: 2

@@ -1,0 +1,10 @@
+# Partition: cuts the replication link both ways; both sites still reach clients
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: partition, namespace: bank}
+spec:
+  action: partition
+  mode: all
+  selector: {namespaces: [bank], labelSelectors: {cnpg.io/cluster: pg-a}}
+  direction: both
+  externalTargets: __PEERS__

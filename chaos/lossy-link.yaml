@@ -1,0 +1,12 @@
+# Lossy link (local): 30% packet loss plus the baseline delay on the replication link
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: lossy-link, namespace: bank}
+spec:
+  action: netem
+  mode: all
+  selector: {namespaces: [bank], labelSelectors: {cnpg.io/cluster: pg-a}}
+  delay: {latency: "__LOSSY_DELAY__"}
+  loss: {loss: "30", correlation: "25"}
+  direction: to
+  externalTargets: __PEERS__

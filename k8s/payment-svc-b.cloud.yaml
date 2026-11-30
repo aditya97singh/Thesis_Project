@@ -1,0 +1,16 @@
+# Site B (EKS): Network Load Balancer open only to the control VM. externalTrafficPolicy
+# Cluster keeps every node healthy in the NLB while the app is scaled to 0, so failover
+# doesn't wait for NLB health checks to turn a new target healthy.
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-external
+  namespace: bank
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
+  loadBalancerSourceRanges: __CLIENT_CIDRS__
+  selector: {app: payment}
+  ports: [{port: 8080, targetPort: 8080}]

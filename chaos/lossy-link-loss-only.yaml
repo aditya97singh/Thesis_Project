@@ -1,0 +1,11 @@
+# Lossy link (cloud): 30% packet loss on the replication link, on top of the real latency
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: lossy-link, namespace: bank}
+spec:
+  action: loss
+  mode: all
+  selector: {namespaces: [bank], labelSelectors: {cnpg.io/cluster: pg-a}}
+  loss: {loss: "30", correlation: "25"}
+  direction: to
+  externalTargets: __PEERS__

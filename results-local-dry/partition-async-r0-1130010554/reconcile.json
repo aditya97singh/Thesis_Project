@@ -1,0 +1,9 @@
+{
+  "run": "partition-async-r0-1130010554",
+  "acked": 6000,
+  "lost": 0,
+  "duplicates": 0,
+  "unbalanced_accounts": 0,
+  "stored_not_acked": 0,
+  "only_on_other_site": null
+}

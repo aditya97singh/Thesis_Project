@@ -1,0 +1,12 @@
+# Local only: fixed delay on Site A's replication traffic, imitating the distance between
+# regions. Applied in every local run; the cloud has real distance instead.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: baseline-wan, namespace: bank}
+spec:
+  action: delay
+  mode: all
+  selector: {namespaces: [bank], labelSelectors: {cnpg.io/cluster: pg-a}}
+  delay: {latency: "__WAN_DELAY__", jitter: "2ms"}
+  direction: to
+  externalTargets: __PEERS__

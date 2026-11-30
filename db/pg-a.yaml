@@ -1,0 +1,23 @@
+# Site A primary: one database "payments" owned by "payments", PostgreSQL 17 pinned
+# (Site B must run the same major version).
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg-a
+  namespace: bank
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17
+  storage:
+    size: 5Gi
+  postgresql:
+    parameters:
+      shared_buffers: "128MB"
+      wal_keep_size: "512MB"   # keeps WAL for Site B through a 3-minute partition
+  resources:
+    requests: {memory: 384Mi, cpu: 200m}
+    limits: {memory: 768Mi}
+  bootstrap:
+    initdb:
+      database: payments
+      owner: payments

@@ -1,0 +1,11 @@
+# Site A (GKE): load balancer open only to the control VM. externalTrafficPolicy Local keeps
+# the control VM's IP as the source, which the brownout fault targets.
+apiVersion: v1
+kind: Service
+metadata: {name: payment-external, namespace: bank}
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Local
+  loadBalancerSourceRanges: __CLIENT_CIDRS__
+  selector: {app: payment}
+  ports: [{port: 8080, targetPort: 8080}]

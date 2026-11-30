@@ -1,0 +1,9 @@
+# Local: the payment API on each node at port 30080 (client source IP preserved)
+apiVersion: v1
+kind: Service
+metadata: {name: payment-external, namespace: bank}
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector: {app: payment}
+  ports: [{port: 8080, targetPort: 8080, nodePort: 30080}]

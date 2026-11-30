@@ -1,0 +1,12 @@
+# Brownout: Site A stays up but answers slowly. Delays the payment pods' replies to clients
+# (the router and the controller's health checks come from the same addresses).
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: brownout, namespace: bank}
+spec:
+  action: delay
+  mode: all
+  selector: {namespaces: [bank], labelSelectors: {app: payment}}
+  delay: {latency: "__BROWNOUT_LATENCY__"}
+  direction: to
+  externalTargets: __CLIENTS__

@@ -1,0 +1,12 @@
+# Total outage, part 1: cut every pod on Site A off from clients and from Site B.
+# run.sh then fences the database and scales the app to 0, so the site is down, not just
+# unreachable. The same three steps are used locally and in the cloud.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata: {name: outage, namespace: bank}
+spec:
+  action: partition
+  mode: all
+  selector: {namespaces: [bank]}
+  direction: both
+  externalTargets: __OUTSIDE__

@@ -1,0 +1,37 @@
+# Site B: replica cluster streaming from Site A over TLS with the streaming_replica
+# client certificate. sslmode verify-ca checks the CA but not the hostname, so the
+# server certificate doesn't need the load balancer's address in it.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg-b
+  namespace: bank
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17
+  storage:
+    size: 5Gi
+  postgresql:
+    parameters:
+      shared_buffers: "128MB"
+  resources:
+    requests: {memory: 384Mi, cpu: 200m}
+    limits: {memory: 768Mi}
+  bootstrap:
+    pg_basebackup:
+      source: pg-a
+  replica:
+    enabled: true
+    source: pg-a
+  externalClusters:
+    - name: pg-a
+      connectionParameters:
+        host: __PG_A_HOST__
+        port: "__PG_A_PORT__"
+        user: streaming_replica
+        dbname: postgres
+        sslmode: verify-ca
+        connect_timeout: "5"
+      sslKey: {name: pg-a-replication, key: tls.key}
+      sslCert: {name: pg-a-replication, key: tls.crt}
+      sslRootCert: {name: pg-a-ca, key: ca.crt}

@@ -1,0 +1,10 @@
+# Local: Site B reaches the primary on Site A's node at port 30432.
+# externalTrafficPolicy Local keeps Site B's real source IP, which the faults target.
+apiVersion: v1
+kind: Service
+metadata: {name: pg-a-external, namespace: bank}
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector: {cnpg.io/cluster: pg-a, cnpg.io/instanceRole: primary}
+  ports: [{port: 5432, targetPort: 5432, nodePort: 30432}]

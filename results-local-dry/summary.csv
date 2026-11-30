@@ -1,0 +1,6 @@
+run,fault,mode,rep,mttd_s,failover_s,mttr_s,outside_slo_s,outside_slo_errors_s,outside_slo_latency_s,p95_fault_max_ms,requests,failed,rtt_median_ms,acked,lost,duplicates,unbalanced_accounts,stored_not_acked,only_on_other_site,in_doubt_on_other_site
+brownout-async-r0-1130004431,brownout,async,0,,,190,190,0,190,613,6001,0,1.1,6001,0,0,0,0,,
+lossy-async-r0-1130005508,lossy,async,0,,,0,0,0,0,19,6000,0,1.1,6000,0,0,0,0,,
+outage-async-r0-1129224819,outage,async,0,7.5,4.5,20,20,20,20,5001,6160,253,1.4,5907,0,0,0,0,,
+partition-async-r0-1130010554,partition,async,0,,,0,0,0,0,18,6000,0,1.1,6000,0,0,0,0,,
+partition-sync-r0-1130025536,partition,sync,0,10.5,4.6,50,50,50,50,5001,6350,522,1.4,5828,0,0,0,0,0,20

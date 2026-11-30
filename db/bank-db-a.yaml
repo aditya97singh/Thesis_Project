@@ -1,0 +1,8 @@
+# Neutral database hostname for the app on Site A: always points at this site's primary.
+# (If your CloudNativePG version labels pods role=primary instead, change the selector.)
+apiVersion: v1
+kind: Service
+metadata: {name: bank-db, namespace: bank}
+spec:
+  selector: {cnpg.io/cluster: pg-a, cnpg.io/instanceRole: primary}
+  ports: [{port: 5432, targetPort: 5432}]
