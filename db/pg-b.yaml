@@ -23,6 +23,10 @@ spec:
   bootstrap:
     pg_basebackup:
       source: pg-a
+      # The copied database's name, as on Site A. Without it CloudNativePG assumes "app",
+      # and the metrics exporter on Site B fails every query (database "app" does not exist).
+      database: payments
+      owner: payments
   replica:
     enabled: true
     source: pg-a

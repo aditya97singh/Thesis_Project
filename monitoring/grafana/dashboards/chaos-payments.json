@@ -492,7 +492,7 @@
   {
    "id": 10,
    "type": "timeseries",
-   "title": "Replication lag on Site B (seconds behind)",
+   "title": "Replication on Site B: staleness and WAL receiver",
    "description": "Lossy link and partition show here first, long before any client notices.",
    "datasource": {
     "type": "prometheus",
@@ -544,8 +544,8 @@
       "uid": "prom"
      },
      "refId": "A",
-     "expr": "cnpg_pg_replication_lag{site=\"b\"}",
-     "legendFormat": "lag"
+     "expr": "cnpg_bank_replica_staleness_seconds{site=\"b\"}",
+     "legendFormat": "staleness (s since last applied transaction)"
     },
     {
      "datasource": {

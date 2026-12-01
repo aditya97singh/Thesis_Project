@@ -4,3 +4,5 @@ load/accounts.json
 results/*
 !results/.gitkeep
 monitoring/run/
+.DS_Store
+results-*/

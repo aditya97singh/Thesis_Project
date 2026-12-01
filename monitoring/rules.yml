@@ -36,8 +36,9 @@ groups:
       # --- causes ---
       - record: bank:pool_saturation
         expr: max by (site) (payment_db_pool_in_use / payment_db_pool_max)
+      # Staleness, not cnpg_pg_replication_lag: the latter stays 0 when the link is cut
       - record: bank:replication_lag_seconds
-        expr: max(cnpg_pg_replication_lag{site="b"})
+        expr: max(cnpg_bank_replica_staleness_seconds{site="b"})
 
   - name: bank-alerts
     interval: 5s

@@ -14,7 +14,8 @@ What it records (all times in seconds from FAULT_START; null = never happened):
   client_p95_fault_max_ms_prom worst client-side p95 from k6's pushed metrics (cross-check
                                of collect.py's figure, computed over 30 s windows)
   pool_saturated_s             seconds with every database connection in use (any site)
-  repl_lag_max_s               worst replication lag on Site B
+  repl_lag_max_s               worst replica staleness on Site B: seconds since it last applied
+                               a transaction (grows when the link is cut, unlike CNPG's lag)
   syncrep_waiting_max          most commits waiting for synchronous replication (in-doubt)
 """
 import json
