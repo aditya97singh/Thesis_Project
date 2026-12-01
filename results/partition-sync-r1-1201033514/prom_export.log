@@ -1,0 +1,14 @@
+{
+  "run": "partition-sync-r1-1201033514",
+  "alert_PaymentsSLOBreachClient_s": 28.0,
+  "alert_PaymentsSLOBreachServer_s": 28.0,
+  "alert_PrimarySiteDown_s": 73.0,
+  "alert_DBPoolSaturated_s": 18.0,
+  "alert_ReplicationStalled_s": null,
+  "server_p95_fault_max_ms": 4917,
+  "server_error_ratio_fault_max": 0.5335,
+  "client_p95_fault_max_ms_prom": 5127,
+  "pool_saturated_s": 55,
+  "repl_lag_max_s": null,
+  "syncrep_waiting_max": 20
+}

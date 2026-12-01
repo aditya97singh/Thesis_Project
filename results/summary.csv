@@ -1,0 +1,6 @@
+run,fault,mode,rep,mttd_s,failover_s,mttr_s,outside_slo_s,outside_slo_errors_s,outside_slo_latency_s,p95_fault_max_ms,requests,failed,rtt_median_ms,acked,lost,duplicates,unbalanced_accounts,stored_not_acked,only_on_other_site,in_doubt_on_other_site,alert_PaymentsSLOBreachClient_s,alert_PaymentsSLOBreachServer_s,alert_PrimarySiteDown_s,alert_DBPoolSaturated_s,alert_ReplicationStalled_s,server_p95_fault_max_ms,server_error_ratio_fault_max,client_p95_fault_max_ms_prom,pool_saturated_s,repl_lag_max_s,syncrep_waiting_max
+brownout-async-r1-1201024924,brownout,async,1,,,190,190,0,190,613,6001,0,2.4,6001,0,0,0,0,,,38.0,,,,,24,0.0,352,0,,0
+lossy-async-r2-1201042815,lossy,async,2,,,0,0,0,0,22,6001,0,1.8,6001,0,0,0,0,,,,,,,,24,0.0,19,0,0.0,0
+outage-async-r1-1201030153,outage,async,1,8.2,5.5,20,20,20,20,5002,6124,189,1.5,5935,1,0,0,0,,,,,23.0,,,23,0.0,5138,0,,0
+partition-async-r3-1201053902,partition,async,3,,,0,0,0,0,19,6000,0,2.0,6000,0,0,0,0,,,,,,,50.0,24,0.0,18,0,189.8,0
+partition-sync-r1-1201033514,partition,sync,1,9.7,5.3,20,20,20,20,5001,6145,260,1.3,5885,0,0,0,0,0,20,28.0,28.0,73.0,18.0,,4917,0.5335,5127,55,,20

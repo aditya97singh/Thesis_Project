@@ -1,0 +1,15 @@
+networkchaos.chaos-mesh.org "baseline-wan" deleted from bank namespace
+cluster.postgresql.cnpg.io/pg-a annotated
+deployment.apps/payment scaled
+cluster.postgresql.cnpg.io/pg-a condition met
+deployment.apps/payment scaled
+cluster.postgresql.cnpg.io "pg-b" deleted from bank namespace
+persistentvolumeclaim "pg-b-1" deleted from bank namespace
+cluster.postgresql.cnpg.io/pg-b created
+cluster.postgresql.cnpg.io/pg-b condition met
+cluster.postgresql.cnpg.io/pg-a patched
+Waiting for deployment "payment" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "payment" rollout to finish: 1 old replicas are pending termination...
+deployment "payment" successfully rolled out
+networkchaos.chaos-mesh.org/baseline-wan created
+reset done (async)

@@ -1,0 +1,10 @@
+{
+  "run": "outage-async-r1-1201030153",
+  "acked": 5935,
+  "lost": 1,
+  "duplicates": 0,
+  "unbalanced_accounts": 0,
+  "stored_not_acked": 0,
+  "only_on_other_site": null,
+  "in_doubt_on_other_site": null
+}

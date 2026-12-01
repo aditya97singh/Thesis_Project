@@ -3,6 +3,16 @@ router/haproxy.run.cfg
 load/accounts.json
 results/*
 !results/.gitkeep
+# results: commit summaries and per-run outcomes, not the raw per-request data
+results/*
+!results/.gitkeep
+!results/summary.csv
+!results/*/
+results/*/k6.csv
+results/*/console.log
+results/*/acked.txt
+results/*/in_db.txt
+results/*/in_other_db.txt
 monitoring/run/
 .DS_Store
 results-*/
