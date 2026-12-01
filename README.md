@@ -17,7 +17,7 @@ on Fineract itself is future work.
 | Site B, standby | k3d (k3s) | EKS, 2 × t3.medium, public subnets, no NAT |
 | Database | CloudNativePG, PostgreSQL 17; Site B is a replica cluster | same |
 | Replication link | NodePort on the Docker network, +20 ms fixed delay | GCP load balancer open only to EKS node IPs, TLS with client certs, real latency |
-| Router, k6, controller | your Mac (router in a container) | control VM (e2-small, static IP) |
+| Router, k6, controller, Prometheus, Grafana | your Mac (in containers) | control VM (e2-medium, static IP) |
 | Faults | Chaos Mesh on Site A | same |
 
 Every script takes its settings from `env/$SITE_ENV.env` (`SITE_ENV=local` by default).
@@ -35,7 +35,8 @@ chaos/      fault templates
 load/       seed.sh, payments.js (k6)
 checks/     reconcile.sh
 scripts/    numbered setup steps, failover-controller, reset, run, batch, teardown
-analysis/   collect.py -> results/summary.csv
+analysis/   collect.py -> results/summary.csv; prom_export.py -> prom.json per run
+monitoring/ Prometheus config, SLO rules and alerts, Grafana dashboard
 ai/         diagnose.py (optional Bedrock step)
 ```
 
@@ -52,6 +53,7 @@ scripts/20-primary.sh         # pg-a + Services
 scripts/30-replica.sh         # pg-b streaming from pg-a       -> expect "streaming | async"
 scripts/40-app.sh             # payment-lite on both; Site B at 0
 scripts/50-router.sh          # HAProxy on localhost:8080
+scripts/60-monitoring.sh      # optional: Prometheus + Grafana (see "Monitoring")
 load/seed.sh                  # 50 accounts -> load/accounts.json
 
 curl -s -X POST localhost:8080/payments -H 'Content-Type: application/json' \
@@ -70,6 +72,60 @@ python3 analysis/collect.py && column -s, -t < results/summary.csv
 Done when: every run folder has `k6.csv`, `console.log`, `events.log`, `fault.log` and
 `reconcile.json`; the outage run reaches `SITE_B_SERVING`; the brownout run doesn't.
 Delete the local results before the cloud runs (`rm -rf results/*`).
+
+## Monitoring: Prometheus and Grafana
+
+The run scripts and `collect.py` give the thesis numbers from k6, the controller log and the
+reconciliation checks. Monitoring adds the view an SRE team would have, and cross-checks it:
+
+| Piece | What it adds |
+|---|---|
+| payment-lite `/metrics` | The service's own view: requests and latency by path, payments by result, database connections in use and waiting, pool timeouts |
+| CloudNativePG exporter (port 9187) | Database metrics incl. replication lag on Site B, plus `cnpg_bank_syncrep_waiting` (in-doubt commits) |
+| Central Prometheus (outside both sites) | Scrapes both sites through the same addresses as the router; receives k6's metrics; evaluates the SLO and the alerts (`monitoring/rules.yml`) |
+| Grafana | Dashboard "Chaos experiment" with FAULT_START, FAULT_END, DETECTED and SITE_B_SERVING marked on every graph |
+| `analysis/prom_export.py` | Saves `prom.json` per run (run.sh calls it): when each alert fired, service-side p95 and errors, pool saturation, replication lag, in-doubt commits. `collect.py` adds these columns |
+
+The SLO is the same everywhere: error ratio at most 1% and p95 latency at most 200 ms
+(`collect.py` per fixed 10 s window, Prometheus over a sliding 30 s window). The alerts:
+
+| Alert | Fires when | For |
+|---|---|---|
+| `PaymentsSLOBreachClient` | Clients (k6) see the SLO broken | 30 s |
+| `PaymentsSLOBreachServer` | The service's own metrics break the SLO | 30 s |
+| `PrimarySiteDown` | Prometheus can't scrape Site A's app | 10 s |
+| `DBPoolSaturated` | Every database connection is in use | 10 s |
+| `ReplicationStalled` | Site B is over 10 s behind, or not receiving WAL | 30 s |
+
+**SQ6 (optional): would an SLO alert have caught what the health check missed?** For each run,
+compare `mttd_s` (health check) with `alert_PaymentsSLOBreachClient_s` and
+`alert_PaymentsSLOBreachServer_s`. In a brownout the health check never fires; the client
+alert should, and the service alert can't, because the delay is on the network. Report the
+alert settings above with the results.
+
+**Start it** after `scripts/50-router.sh` (locally) or the same step on the control VM:
+```bash
+scripts/60-monitoring.sh          # prints the scrape targets; Site B's app shows down until failover
+```
+Locally, open http://localhost:3000 (the dashboard is the home page). In the cloud, Grafana
+listens only on the VM: open a tunnel from your Mac, then the same address:
+```bash
+gcloud compute ssh control --zone europe-west2-b -- -L 3000:127.0.0.1:3000 -L 9090:127.0.0.1:9090
+```
+From then on every `run.sh` sends k6's metrics to Prometheus, marks its events in Grafana
+and writes `prom.json`. Without monitoring running, runs work exactly as before.
+
+**Adding it to a running local setup** (no rebuild of the clusters):
+```bash
+scripts/05-image.sh                                  # the app now exposes /metrics
+kubectl --context "$CTX_A" -n bank rollout restart deploy/payment
+scripts/60-monitoring.sh
+```
+Site B picks up the new image at its next start (failover).
+
+**Keep the data**: Prometheus keeps 30 days in the Docker volume `prom-data`. Before deleting
+the control VM, save screenshots and, if you want the raw data:
+`docker run --rm -v prom-data:/d -v "$PWD":/o alpine tar czf /o/prom-data.tgz -C /d .`
 
 ## Part 2: cloud
 
@@ -113,6 +169,7 @@ scripts/20-primary.sh         # waits for the GCP load balancer address
 scripts/30-replica.sh         # client_addr should be one of the EKS node IPs
 scripts/40-app.sh             # waits for both load balancers
 scripts/50-router.sh
+scripts/60-monitoring.sh      # Prometheus + Grafana on the control VM (set GRAFANA_PASSWORD first)
 load/seed.sh
 ```
 
@@ -170,6 +227,7 @@ so pods see the real source address. Each run: reset, 2 min steady load at 10 pa
 | `k6.csv`, `console.log` | every request; an `ACK` line per acknowledged payment |
 | `reconcile.json` | lost, duplicates, unbalanced_accounts, stored_not_acked, only_on_other_site |
 | `rtt.txt`, `env.txt`, `reset.log` | environment record |
+| `prom.json` | monitoring view, when Prometheus runs: alert times, service-side SLIs, lag, pool |
 
 ## Common problems
 

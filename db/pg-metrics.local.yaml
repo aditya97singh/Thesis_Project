@@ -1,0 +1,8 @@
+# Local: CloudNativePG's metrics port (9187) on the node at 30987, for the central Prometheus
+apiVersion: v1
+kind: Service
+metadata: {name: pg-metrics, namespace: bank}
+spec:
+  type: NodePort
+  selector: {cnpg.io/podRole: instance}
+  ports: [{name: metrics, port: 9187, targetPort: 9187, nodePort: 30987}]

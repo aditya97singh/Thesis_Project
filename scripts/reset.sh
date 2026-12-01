@@ -15,6 +15,7 @@ $A wait --for=condition=Ready cluster/pg-a --timeout=600s
 $B scale deploy/payment --replicas=0
 $B delete cluster pg-b --ignore-not-found --wait=true
 $B delete pvc -l cnpg.io/cluster=pg-b --ignore-not-found --wait=true
+kubectl --context "$CTX_B" apply -f db/monitoring-queries.yaml >/dev/null
 apply_b db/pg-b.yaml
 sleep 5
 $B wait --for=condition=Ready cluster/pg-b --timeout=900s

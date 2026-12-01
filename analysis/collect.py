@@ -21,7 +21,9 @@ Per run:
   p95_fault_max_ms            worst 10 s window p95 latency from FAULT_START to FAULT_END
   requests, failed            all HTTP attempts in the run (retries included)
   rtt_median_ms               median round trip to Site A before the run
-  lost ... only_on_other_site from reconcile.json
+  lost ... in_doubt_on_other_site  from reconcile.json
+  alert_*_s, server_*, pool_saturated_s, repl_lag_max_s ...
+                              from prom.json, when monitoring ran (analysis/prom_export.py)
 """
 import csv
 import json
@@ -101,6 +103,12 @@ def one_run(run, slo, slo_p95):
     for k in ("acked", "lost", "duplicates", "unbalanced_accounts", "stored_not_acked",
               "only_on_other_site", "in_doubt_on_other_site"):
         row[k] = "" if data.get(k) is None else data[k]
+
+    prom = run / "prom.json"
+    if prom.exists():
+        for k, v in json.loads(prom.read_text()).items():
+            if k != "run":
+                row[k] = "" if v is None else v
     return row
 
 
@@ -112,9 +120,12 @@ def main():
             if r.is_dir() and (r / "fault.log").exists()]
     if not rows:
         sys.exit(f"No run folders in {results}")
+    fields = []  # runs with monitoring have more columns: use them all, in order
+    for r in rows:
+        fields += [k for k in r if k not in fields]
     out = results / "summary.csv"
     with out.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=fields, restval="")
         w.writeheader()
         w.writerows(rows)
     print(f"{len(rows)} runs -> {out}  (SLO: errors <= {slo:.0%}, p95 <= {slo_p95:.0f} ms, per 10 s)")

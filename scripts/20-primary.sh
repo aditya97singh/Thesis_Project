@@ -5,6 +5,7 @@
 #                  limited to the EKS node IPs in the cloud)
 source "$(dirname "$0")/lib.sh"
 set -e
+kubectl --context "$CTX_A" apply -f db/monitoring-queries.yaml
 apply_a db/pg-a.yaml
 apply_a db/bank-db-a.yaml
 apply_a "db/pg-a-external.$SITE_ENV.yaml"

@@ -5,7 +5,7 @@
 source "$(dirname "$0")/lib.sh"
 FAULT=$1; MODE=$2; REP=$3
 RUN_ID="${FAULT}-${MODE}-r${REP}-$(date +%m%d%H%M%S)"; OUT=results/$RUN_ID; mkdir -p "$OUT"
-mark() { echo "$(ts) $1" >> "$OUT/fault.log"; }
+mark() { local t; t=$(ts); echo "$t $1" >> "$OUT/fault.log"; grafana_note "$t" "$1" "$RUN_ID"; }
 
 # Ctrl-C (or a kill) stops the background k6 and controller and removes any active fault
 K6=""; CTRL=""
@@ -27,8 +27,18 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
   hcurl -s -o /dev/null -w '%{time_total}\n' "http://$A_HOST:$A_PORT/health"
 done > "$OUT/rtt.txt"
 
-scripts/failover-controller.sh "$OUT/events.log" & CTRL=$!
-k6 run --quiet --out "csv=$OUT/k6.csv" --console-output "$OUT/console.log" \
+# If Prometheus runs (scripts/60-monitoring.sh), k6 also pushes its metrics there,
+# tagged with the run id, with latency as a native histogram (for windowed p95)
+K6_PROM=""
+if prom_up; then
+  K6_PROM="--out experimental-prometheus-rw --tag testid=$RUN_ID"
+  export K6_PROMETHEUS_RW_SERVER_URL="$PROM_LOCAL/api/v1/write"
+  export K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM=true K6_PROMETHEUS_RW_PUSH_INTERVAL=5s
+fi
+
+RUN_ID=$RUN_ID scripts/failover-controller.sh "$OUT/events.log" & CTRL=$!
+# shellcheck disable=SC2086
+k6 run --quiet --out "csv=$OUT/k6.csv" $K6_PROM --console-output "$OUT/console.log" \
   -e BASE="$ROUTER_URL" -e RUN_ID="$RUN_ID" -e DURATION=10m \
   load/payments.js > "$OUT/k6-summary.txt" 2>&1 & K6=$!
 
@@ -60,4 +70,9 @@ if grep -q SITE_B_SERVING "$OUT/events.log"; then
   OTHER_CONTEXT=$CTX_A OTHER_POD=pg-a-1 checks/reconcile.sh "$RUN_ID" "$CTX_B" pg-b-1
 else
   checks/reconcile.sh "$RUN_ID" "$CTX_A" pg-a-1
+fi
+# The monitoring view of this run (alert times, server-side SLIs, lag, pool): prom.json
+if prom_up; then
+  sleep 15   # last scrapes and rule evaluations
+  python3 analysis/prom_export.py "$OUT" > "$OUT/prom_export.log" 2>&1 || echo "prom_export failed: see $OUT/prom_export.log"
 fi

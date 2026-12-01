@@ -1,4 +1,4 @@
-"""chaos-multi-region: a minimal payment API for the chaos experiment.
+"""payment-lite: a minimal payment API for the chaos experiment.
 
 It re-implements the part of Apache Fineract's savings-deposit path that the
 experiment measures: a deposit posted with an Idempotency-Key, the key stored
@@ -7,6 +7,7 @@ updated in that transaction. Everything else in Fineract is left out.
 
 Endpoints
   GET  /health              200 if the app can run a query on its database
+  GET  /metrics             Prometheus metrics (requests, latency, payments, connection pool)
   POST /accounts/seed?n=50  creates accounts up to n (safe to call again), returns their ids
   GET  /accounts/{id}       balance of one account
   POST /payments            body {"account_id": int, "amount": number, "receipt": str}
@@ -20,10 +21,13 @@ Environment
   IDEMPOTENCY   "on" (default) or "off"; off stores every request, even a retry
 """
 import os
+import time
 from decimal import Decimal
 
-from fastapi import FastAPI, Header, HTTPException, Response
-from psycopg_pool import ConnectionPool
+from fastapi import FastAPI, Header, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
+from psycopg_pool import ConnectionPool, PoolTimeout
 from pydantic import BaseModel, Field
 
 DSN = (
@@ -55,8 +59,65 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 );
 """
 
-pool = ConnectionPool(DSN, min_size=2, max_size=20, timeout=3, open=False)
-app = FastAPI(title="chaos-multi-region")
+POOL_MAX = 20
+pool = ConnectionPool(DSN, min_size=2, max_size=POOL_MAX, timeout=3, open=False)
+app = FastAPI(title="payment-lite")
+
+# --- Prometheus metrics: the service's own view (k6 gives the clients' view) ---------
+REQUESTS = Counter("payment_http_requests_total", "HTTP requests handled",
+                   ["path", "method", "code"])
+LATENCY = Histogram("payment_http_request_duration_seconds", "Time to handle a request",
+                    ["path"],
+                    buckets=(.005, .01, .025, .05, .1, .2, .3, .5, 1, 2, 3, 5, 10))
+PAYMENTS = Counter("payment_payments_total",
+                   "Payment requests by outcome: created, replayed, rejected (4xx), failed (5xx)",
+                   ["result"])
+POOL_TIMEOUTS = Counter("payment_db_pool_timeouts_total",
+                        "Requests that waited too long for a database connection")
+Gauge("payment_db_pool_max", "Maximum connections in the pool").set(POOL_MAX)
+Gauge("payment_db_pool_in_use", "Connections currently lent out").set_function(
+    lambda: _pool_stat("pool_size") - _pool_stat("pool_available"))
+Gauge("payment_db_pool_waiting", "Requests waiting for a connection").set_function(
+    lambda: _pool_stat("requests_waiting"))
+
+
+def _pool_stat(key: str) -> float:
+    # psycopg_pool leaves out keys whose value is 0
+    try:
+        return float(pool.get_stats().get(key, 0))
+    except Exception:
+        return 0.0
+
+
+@app.middleware("http")
+async def measure(request: Request, call_next):
+    start = time.perf_counter()
+    code = 500
+    try:
+        response = await call_next(request)
+        code = response.status_code
+        return response
+    finally:
+        route = request.scope.get("route")
+        path = getattr(route, "path", "other")  # route template keeps label values few
+        if path != "/metrics":
+            LATENCY.labels(path).observe(time.perf_counter() - start)
+            REQUESTS.labels(path, request.method, str(code)).inc()
+        if path == "/payments":
+            result = {201: "created", 200: "replayed"}.get(code)
+            PAYMENTS.labels(result or ("failed" if code >= 500 else "rejected")).inc()
+
+
+@app.exception_handler(PoolTimeout)
+def pool_timeout(request: Request, exc: PoolTimeout):
+    # Every connection is busy (for example, all waiting for synchronous replication)
+    POOL_TIMEOUTS.inc()
+    return JSONResponse(status_code=503, content={"detail": "database busy: no free connection"})
+
+
+@app.get("/metrics")
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
 @app.on_event("startup")

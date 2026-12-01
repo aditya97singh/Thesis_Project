@@ -1,4 +1,4 @@
-// k6 load for chaos-multi-region: 10 payments per second, each retried up to 3 times
+// k6 load for payment-lite: 10 payments per second, each retried up to 3 times
 // with the same Idempotency-Key. Every acknowledged payment is logged as "ACK <ref> <account>".
 import http from 'k6/http';
 import { sleep } from 'k6';

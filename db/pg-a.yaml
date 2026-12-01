@@ -14,6 +14,9 @@ spec:
     parameters:
       shared_buffers: "128MB"
       wal_keep_size: "512MB"   # keeps WAL for Site B through a 3-minute partition
+  monitoring:                 # adds cnpg_bank_syncrep_waiting (db/monitoring-queries.yaml)
+    customQueriesConfigMap:
+      - {name: bank-monitoring, key: queries}
   resources:
     requests: {memory: 384Mi, cpu: 200m}
     limits: {memory: 768Mi}

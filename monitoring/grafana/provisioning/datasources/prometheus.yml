@@ -1,0 +1,11 @@
+# __PROM_URL__ is filled in by scripts/60-monitoring.sh
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prom
+    type: prometheus
+    access: proxy
+    url: __PROM_URL__
+    isDefault: true
+    jsonData:
+      timeInterval: 5s

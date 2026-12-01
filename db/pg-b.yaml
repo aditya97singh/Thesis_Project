@@ -14,6 +14,9 @@ spec:
   postgresql:
     parameters:
       shared_buffers: "128MB"
+  monitoring:                 # adds cnpg_bank_syncrep_waiting (db/monitoring-queries.yaml)
+    customQueriesConfigMap:
+      - {name: bank-monitoring, key: queries}
   resources:
     requests: {memory: 384Mi, cpu: 200m}
     limits: {memory: 768Mi}

@@ -17,7 +17,7 @@ if [ "$SITE_ENV" = local ]; then
   docker run -d --name probe --network sites --entrypoint sleep curlimages/curl infinity
   PROBE_IP=$(docker inspect -f '{{.NetworkSettings.Networks.sites.IPAddress}}' probe)
   setenv ROUTER_IP "$ROUTER_IP"; setenv HOST_GW "$HOST_GW"; setenv PROBE_IP "$PROBE_IP"
-  setenv CLIENT_TARGETS "$ROUTER_IP $PROBE_IP $HOST_GW"   # brownout delays replies to these
+  setenv CLIENT_TARGETS "$ROUTER_IP $PROBE_IP $HOST_GW${PROM_IP:+ $PROM_IP}"   # brownout delays replies to these
 else
   docker run -d --name router --network host --restart unless-stopped \
     -v "$ROOT/router/haproxy.run.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro" haproxy:2.8

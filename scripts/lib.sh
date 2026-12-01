@@ -53,6 +53,8 @@ fill() {
       -e "s|__BROWNOUT_LATENCY__|${BROWNOUT_LATENCY:-}|g" \
       -e "s|__A_HOST__|${A_HOST:-}|g" -e "s|__A_PORT__|${A_PORT:-}|g" \
       -e "s|__B_HOST__|${B_HOST:-}|g" -e "s|__B_PORT__|${B_PORT:-}|g" \
+      -e "s|__A_METRICS__|${A_METRICS:-}|g" -e "s|__B_METRICS__|${B_METRICS:-}|g" \
+      -e "s|__PROM_URL__|${PROM_URL:-}|g" \
       "$1"
 }
 apply_a() { fill "$1" | kubectl --context "$CTX_A" apply -f -; }
@@ -71,6 +73,20 @@ hcurl() {
   else
     docker run --rm --network sites curlimages/curl "$@"
   fi
+}
+
+# Monitoring (scripts/60-monitoring.sh). Both run where the router runs: your Mac locally,
+# the control VM in the cloud, and both listen only on 127.0.0.1.
+PROM_LOCAL=${PROM_LOCAL:-http://127.0.0.1:9090}
+GRAFANA_LOCAL=${GRAFANA_LOCAL:-http://127.0.0.1:3000}
+prom_up() { curl -sf -m 2 -o /dev/null "$PROM_LOCAL/-/ready"; }
+# Marks an event on every Grafana graph (tag "chaos"). Never blocks or fails a run.
+grafana_note() {  # grafana_note EPOCH_SECONDS TEXT RUN_ID
+  local ms
+  ms=$(perl -e "printf '%d', $1 * 1000")
+  curl -s -m 3 -o /dev/null -u "admin:${GRAFANA_PASSWORD:-admin}" -H 'Content-Type: application/json' \
+    -X POST "$GRAFANA_LOCAL/api/annotations" \
+    -d "{\"time\":$ms,\"tags\":[\"chaos\",\"$3\"],\"text\":\"$2 ($3)\"}" >/dev/null 2>&1 &
 }
 
 # Wait until a LoadBalancer Service has an address; prints it (IP on GKE, hostname on AWS)

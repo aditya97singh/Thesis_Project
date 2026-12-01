@@ -1,0 +1,75 @@
+# The SLO and the alerts, written the way an SRE team would run them.
+# SLO (same as analysis/collect.py): error ratio <= 1% and p95 latency <= 200 ms.
+# Prometheus evaluates it over a sliding 30 s window, collect.py over fixed 10 s windows.
+#
+# Two views of the same SLO:
+#   client  from k6 (what users experienced, including the network)
+#   server  from payment-lite's /metrics (what the service measured itself)
+# A brownout is injected on the network, so the server never sees it: that gap is a
+# result in itself (SQ6).
+groups:
+  - name: bank-sli
+    interval: 5s
+    rules:
+      # --- client view (k6 remote write; latency as a native histogram) ---
+      - record: bank:client_requests:rate30s
+        expr: sum(rate(k6_http_reqs_total[30s]))
+      - record: bank:client_error_ratio:rate30s
+        expr: |
+          sum(rate(k6_http_reqs_total{expected_response="false"}[30s]) or vector(0))
+            / clamp_min(sum(rate(k6_http_reqs_total[30s])), 1e-9)
+      - record: bank:client_p95_seconds:30s
+        expr: histogram_quantile(0.95, sum(rate(k6_http_req_duration_seconds[30s])))
+
+      # --- server view (both sites together: whichever is serving) ---
+      - record: bank:server_requests:rate30s
+        expr: sum(rate(payment_http_requests_total{path="/payments"}[30s]))
+      - record: bank:server_error_ratio:rate30s
+        expr: |
+          sum(rate(payment_http_requests_total{path="/payments",code=~"5.."}[30s]) or vector(0))
+            / clamp_min(sum(rate(payment_http_requests_total{path="/payments"}[30s])), 1e-9)
+      - record: bank:server_p95_seconds:30s
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(payment_http_request_duration_seconds_bucket{path="/payments"}[30s])))
+
+      # --- causes ---
+      - record: bank:pool_saturation
+        expr: max by (site) (payment_db_pool_in_use / payment_db_pool_max)
+      - record: bank:replication_lag_seconds
+        expr: max(cnpg_pg_replication_lag{site="b"})
+
+  - name: bank-alerts
+    interval: 5s
+    rules:
+      # SLO alerts: "fast burn" style, short window because faults last 3 minutes.
+      - alert: PaymentsSLOBreachClient
+        expr: bank:client_error_ratio:rate30s > 0.01 or bank:client_p95_seconds:30s > 0.2
+        for: 30s
+        labels: {view: client}
+        annotations:
+          summary: "Users see more than 1% errors or p95 above 200 ms"
+      - alert: PaymentsSLOBreachServer
+        expr: bank:server_error_ratio:rate30s > 0.01 or bank:server_p95_seconds:30s > 0.2
+        for: 30s
+        labels: {view: server}
+        annotations:
+          summary: "The service measures more than 1% errors or p95 above 200 ms"
+      # Cause alerts
+      - alert: PrimarySiteDown
+        expr: up{job="payment",site="a"} == 0
+        for: 10s
+        annotations:
+          summary: "Monitoring can't scrape the payment service on Site A"
+      - alert: DBPoolSaturated
+        expr: bank:pool_saturation >= 1
+        for: 10s
+        annotations:
+          summary: "Every database connection of the payment service is in use"
+      - alert: ReplicationStalled
+        expr: |
+          bank:replication_lag_seconds > 10
+            or max(cnpg_pg_replication_is_wal_receiver_up{site="b"}) == 0
+        for: 30s
+        annotations:
+          summary: "Site B's replica is more than 10 s behind or not receiving WAL"

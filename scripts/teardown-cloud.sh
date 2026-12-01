@@ -3,8 +3,8 @@
 source "$(dirname "$0")/lib.sh"
 [ "$SITE_ENV" = cloud ] || { echo "Run with SITE_ENV=cloud"; exit 1; }
 # Load balancers first, so no cloud resources are left behind by the Services
-$A delete svc pg-a-external payment-external --ignore-not-found
-$B delete svc payment-external --ignore-not-found
+$A delete svc pg-a-external payment-external pg-metrics --ignore-not-found
+$B delete svc payment-external pg-metrics --ignore-not-found
 sleep 60
 eksctl delete cluster --name site-b --region "$AWS_REGION" --wait
 gcloud container clusters delete site-a --zone "$GKE_ZONE" --quiet

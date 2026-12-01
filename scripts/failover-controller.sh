@@ -6,7 +6,10 @@
 # FENCE=1 also fences Site A's database first (off by default; out of scope in the proposal).
 source "$(dirname "$0")/lib.sh"
 LOG=$1; FENCE=${FENCE:-0}; fails=0
-log() { echo "$(ts) $1" >> "$LOG"; }
+log() {
+  local t; t=$(ts); echo "$t $1" >> "$LOG"
+  case $1 in DETECTED|SITE_B_SERVING) grafana_note "$t" "$1" "${RUN_ID:-}" ;; esac
+}
 log START
 while true; do
   code=$(hcurl -s -m 2 -o /dev/null -w '%{http_code}' "http://$A_HOST:$A_PORT/health")

@@ -1,0 +1,15 @@
+# Cloud: CloudNativePG's metrics port behind a load balancer open only to the control VM
+# (where Prometheus runs). The AWS annotation makes it an NLB on EKS; GKE ignores it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: pg-metrics
+  namespace: bank
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+spec:
+  type: LoadBalancer
+  externalTrafficPolicy: Cluster
+  loadBalancerSourceRanges: __CLIENT_CIDRS__
+  selector: {cnpg.io/podRole: instance}
+  ports: [{name: metrics, port: 9187, targetPort: 9187}]

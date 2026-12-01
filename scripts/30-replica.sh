@@ -7,6 +7,7 @@ for s in pg-a-ca pg-a-replication pg-a-app; do
   | jq 'del(.metadata.uid,.metadata.resourceVersion,.metadata.creationTimestamp,.metadata.ownerReferences,.metadata.managedFields)' \
   | kubectl --context "$CTX_B" -n $NS apply -f -
 done
+kubectl --context "$CTX_B" apply -f db/monitoring-queries.yaml
 apply_b db/pg-b.yaml
 apply_b db/bank-db-b.yaml
 $B wait --for=condition=Ready cluster/pg-b --timeout=900s

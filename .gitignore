@@ -1,7 +1,6 @@
-__pycache__/
-*.pyc
-.env
-.env.example
-db.sqlite3
-/staticfiles
-/media
+env/*.env
+router/haproxy.run.cfg
+load/accounts.json
+results/*
+!results/.gitkeep
+monitoring/run/
