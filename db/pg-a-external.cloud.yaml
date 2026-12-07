@@ -1,5 +1,5 @@
-# Cloud: GCP passthrough load balancer in front of the primary, open only to the EKS
-# node IPs. externalTrafficPolicy Local keeps their source IPs, which the faults target.
+# Cloud: GCP passthrough load balancer in front of the primary, open only to the EKS node IPs. 
+# externalTrafficPolicy Local keeps their source IPs, which the faults target.
 # Replication is TLS with client certificates, so no VPN is needed.
 apiVersion: v1
 kind: Service

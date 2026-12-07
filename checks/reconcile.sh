@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Usage: checks/reconcile.sh RUN_ID CONTEXT POD
 #   CONTEXT/POD: the database that ends up serving (Site B after a failover, else Site A)
-# Optional: OTHER_CONTEXT and OTHER_POD for the other site, to count split-brain payments.
 # Writes results/RUN_ID/reconcile.json with:
 #   lost                  acknowledged payments missing from the serving database
 #   duplicates            receipts stored more than once

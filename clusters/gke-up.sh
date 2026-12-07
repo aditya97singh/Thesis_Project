@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 # Site A (primary): a zonal GKE Standard cluster. Run on the control VM with SITE_ENV=cloud.
-# Standard, not Autopilot: Chaos Mesh needs privileged pods. Zonal: the GKE free tier
-# covers the management fee for one zonal cluster.
 source "$(dirname "$0")/../scripts/lib.sh"
 set -e
 

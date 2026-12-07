@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Creates the control VM (runs HAProxy, k6, the failover controller, Prometheus, Grafana
-# and every script). e2-medium (4 GB) leaves room for Prometheus and Grafana.
-# Run from your Mac (needs gcloud). It sits in a third location, outside both sites,
+# Creates the control VM (runs HAProxy, k6, the failover controller, Prometheus, Grafana and every script)
+# e2-medium (4 GB) leaves room for Prometheus and Grafana.
+# Run from local (needs gcloud). It sits in a third location, outside both sites,
 # and has a static IP so the firewall rules and fault targets stay valid.
 set -e
 PROJECT=${1:?usage: clusters/control-vm.sh GCP_PROJECT [ZONE]}

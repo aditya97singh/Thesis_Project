@@ -1,0 +1,13 @@
+# Both emulators in mock mode: they record GKE and EKS clusters without starting k3s,
+# which keeps memory low on an 8 GB Mac (local in my case). Remove the *_MOCK lines to get real k3s clusters.
+services:
+  floci-aws:
+    image: floci/floci:latest
+    ports: ["4566:4566"]
+    environment:
+      FLOCI_SERVICES_EKS_MOCK: "true"
+  floci-gcp:
+    image: floci/floci-gcp:latest
+    ports: ["4588:4588"]
+    environment:
+      FLOCI_GCP_SERVICES_GKE_MOCK: "true"

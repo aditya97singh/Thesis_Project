@@ -12,7 +12,7 @@ if [ "$SITE_ENV" = local ]; then
   ROUTER_IP=$(docker inspect -f '{{.NetworkSettings.Networks.sites.IPAddress}}' router)
   HOST_GW=$(docker network inspect sites -f '{{(index .IPAM.Config 0).Gateway}}')
   # The probe container sends the failover controller's health checks from inside the network
-  # (your Mac can't reach the sites directly). It counts as a client, like the router.
+  # (local can't reach the sites directly). It counts as a client, like the router.
   docker rm -f probe >/dev/null 2>&1 || true
   docker run -d --name probe --network sites --entrypoint sleep curlimages/curl infinity
   PROBE_IP=$(docker inspect -f '{{.NetworkSettings.Networks.sites.IPAddress}}' probe)

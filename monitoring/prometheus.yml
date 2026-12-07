@@ -1,4 +1,4 @@
-# Central Prometheus, outside both sites (your Mac locally, the control VM in the cloud).
+# Central Prometheus, outside both sites (locally, the control VM in the cloud).
 # It scrapes both sites through the same addresses the router uses, so when a site is cut
 # off, monitoring loses it too (up == 0), as it would for a failed region.
 # k6 pushes the clients' view here as well (remote write).
@@ -11,7 +11,7 @@ rule_files:
   - /etc/prometheus/rules.yml
 
 scrape_configs:
-  - job_name: payment            # payment-lite's own metrics (/metrics)
+  - job_name: payment            # chaos-multi-region's own metrics (/metrics)
     static_configs:
       - targets: ['__A_HOST__:__A_PORT__']
         labels: {site: a}

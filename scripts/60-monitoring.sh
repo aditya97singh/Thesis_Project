@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prometheus and Grafana, outside both sites (like the router): your Mac locally, the
+# Prometheus and Grafana, outside both sites (like the router):  on mac locally, the
 # control VM in the cloud. Run after 50-router.sh. Safe to run again (e.g. after IPs change).
 #   1. exposes CloudNativePG's metrics port on both sites and adds the in-doubt query
 #   2. starts Prometheus (scrapes both sites, receives k6 metrics, evaluates SLO rules/alerts)

@@ -8,7 +8,7 @@ $B delete svc payment-external pg-metrics --ignore-not-found
 sleep 60
 eksctl delete cluster --name site-b --region "$AWS_REGION" --wait
 gcloud container clusters delete site-a --zone "$GKE_ZONE" --quiet
-echo "Left for you (run from your Mac when results are copied):"
+echo "Left for you (run from local when results are copied):"
 echo "  gcloud compute instances delete control --zone $CONTROL_ZONE"
 echo "  gcloud compute addresses delete control-ip --region ${CONTROL_ZONE%-*}"
 echo "Then check both consoles for leftover load balancers, disks and IPs."

@@ -1,9 +1,4 @@
-"""payment-lite: a minimal payment API for the chaos experiment.
-
-It re-implements the part of Apache Fineract's savings-deposit path that the
-experiment measures: a deposit posted with an Idempotency-Key, the key stored
-in the same database transaction as the payment, and the account balance
-updated in that transaction. Everything else in Fineract is left out.
+"""a minimal payment API for the chaos experiment.
 
 Endpoints
   GET  /health              200 if the app can run a query on its database
@@ -61,7 +56,7 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 
 POOL_MAX = 20
 pool = ConnectionPool(DSN, min_size=2, max_size=POOL_MAX, timeout=3, open=False)
-app = FastAPI(title="payment-lite")
+app = FastAPI(title="chaos-multi-region")
 
 # --- Prometheus metrics: the service's own view (k6 gives the clients' view) ---------
 REQUESTS = Counter("payment_http_requests_total", "HTTP requests handled",

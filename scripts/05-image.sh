@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the payment-lite image.
+# Builds the chaos-multi-region image.
 #   local: builds it and loads it straight into both clusters (no registry)
 #   cloud: builds for linux/amd64 (EKS t3 and GKE e2 nodes) and pushes it to $IMAGE.
 #          Log in first (docker login ghcr.io) and make the package public afterwards,

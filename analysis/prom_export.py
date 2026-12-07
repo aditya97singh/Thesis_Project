@@ -59,7 +59,9 @@ def query_range(base, expr, start, end, step=STEP):
                 pass  # NaN or Inf
     return sorted(points)
 
-
+'''
+Alerts function
+'''
 def first_firing(base, alert, fault_start, end):
     expr = f'max(ALERTS{{alertname="{alert}",alertstate="firing"}})'
     pts = query_range(base, expr, fault_start - 10, end, step=1)

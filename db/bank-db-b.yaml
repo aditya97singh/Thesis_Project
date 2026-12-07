@@ -1,5 +1,4 @@
 # Neutral database hostname for the app on Site B: always points at this site's primary.
-# (If your CloudNativePG version labels pods role=primary instead, change the selector.)
 apiVersion: v1
 kind: Service
 metadata: {name: bank-db, namespace: bank}

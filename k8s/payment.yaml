@@ -1,4 +1,4 @@
-# payment-lite on one site. Applied to both sites; Site B is scaled to 0 until failover.
+# chaos-multi-region on one site. Applied to both sites; Site B is scaled to 0 until failover.
 apiVersion: apps/v1
 kind: Deployment
 metadata: {name: payment, namespace: bank}

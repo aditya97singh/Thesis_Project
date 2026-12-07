@@ -1,11 +1,4 @@
 # Extra database metric for CloudNativePG's exporter (port 9187), on both sites.
-# cnpg_bank_syncrep_waiting = sessions whose commit is waiting for synchronous replication
-# (durable on this server, not yet visible to others: the in-doubt payments).
-# cnpg_bank_replica_staleness_seconds = on a replica, seconds since it last applied a
-# transaction (0 on a primary). CloudNativePG's own cnpg_pg_replication_lag compares replay
-# with what was *received*, so it stays at 0 when the link is cut; staleness keeps growing.
-# Under the experiment's steady load (10 payments/s) it is near 0 when replication works;
-# between runs, with no load, it grows too, so read it only during runs.
 apiVersion: v1
 kind: ConfigMap
 metadata:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the tools on the control VM (Ubuntu 24.04). Run once on the VM.
+# Installs the tools on the control VM (Ubuntu as os). Run once on the VM.
 set -e
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl gnupg jq git unzip python3 perl docker.io docker-buildx

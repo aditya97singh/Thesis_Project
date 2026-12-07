@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# payment-lite on both sites. Site B stays at 0 replicas until failover: its database is a
+# chaos-multi-region on both sites. Site B stays at 0 replicas until failover: its database is a
 # read-only replica until promoted ("pilot light" standby).
 source "$(dirname "$0")/lib.sh"
 set -e

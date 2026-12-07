@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Shared settings and helpers. Every script sources this file.
 # SITE_ENV picks the environment: local (kind + k3d, default) or cloud (GKE + EKS).
-# Works with macOS's bash 3.2 and BSD tools as well as Linux.
+# Works with macOS's bash 3.2 as well as Linux.
 # For an interactive shell with these settings, run scripts/shell.sh (don't source this
 # file from zsh, macOS's default shell).
 if [ -z "${BASH_VERSION:-}" ]; then
@@ -62,7 +62,7 @@ apply_b() { fill "$1" | kubectl --context "$CTX_B" apply -f -; }
 
 # HTTP to a site, sent from where the clients sit.
 #   cloud: plain curl from the control VM
-#   local: your Mac can't route to the "sites" Docker network, so the request runs inside
+#   local: can't route to the "sites" Docker network, so the request runs inside
 #          the "probe" container on that network (started by 50-router.sh), or a one-off
 #          curl container if the probe isn't running yet
 hcurl() {
@@ -75,7 +75,7 @@ hcurl() {
   fi
 }
 
-# Monitoring (scripts/60-monitoring.sh). Both run where the router runs: your Mac locally,
+# Monitoring (scripts/60-monitoring.sh). Both run where the router runs: locally,
 # the control VM in the cloud, and both listen only on 127.0.0.1.
 PROM_LOCAL=${PROM_LOCAL:-http://127.0.0.1:9090}
 GRAFANA_LOCAL=${GRAFANA_LOCAL:-http://127.0.0.1:3000}

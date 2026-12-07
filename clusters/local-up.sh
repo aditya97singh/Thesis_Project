@@ -6,7 +6,7 @@ source "$(dirname "$0")/../scripts/lib.sh"
 set -e
 
 # Both sites share one IPv4-only Docker network ("sites"). kind's own network is dual-stack
-# (IPv4 + IPv6), on which k3s fails to start under OrbStack.
+# (IPv4 + IPv6), on which k3s failed locally while trying to start under OrbStack.
 docker network inspect sites >/dev/null 2>&1 || docker network create sites --subnet 172.30.0.0/16
 KIND_EXPERIMENTAL_DOCKER_NETWORK=sites kind create cluster --name site-a
 k3d cluster create site-b --network sites --servers 1 --agents 0 \

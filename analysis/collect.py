@@ -7,7 +7,6 @@ Usage: python3 analysis/collect.py [results_dir] [slo_error_rate] [slo_p95_ms]
 
 A 10-second window is outside the SLO if its error rate is above slo_error_rate OR its
 p95 latency is above slo_p95_ms. The latency condition is what makes brownouts visible.
-Only the Python standard library is needed.
 
 Per run:
   fault, mode, rep            from the folder name (FAULT-MODE-rREP-STAMP)

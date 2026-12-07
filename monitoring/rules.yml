@@ -4,9 +4,9 @@
 #
 # Two views of the same SLO:
 #   client  from k6 (what users experienced, including the network)
-#   server  from payment-lite's /metrics (what the service measured itself)
+#   server  from chaos-multi-region's /metrics (what the service measured itself)
 # A brownout is injected on the network, so the server never sees it: that gap is a
-# result in itself (SQ6).
+# result in itself.
 groups:
   - name: bank-sli
     interval: 5s

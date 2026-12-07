@@ -1,0 +1,4 @@
+# Copy to cloud.tfvars (gitignored) and fill in.
+emulator    = false
+gcp_project = "YOUR-GCP-PROJECT"
+admin_cidr  = "YOUR.PUBLIC.IP.ADDRESS/32"
