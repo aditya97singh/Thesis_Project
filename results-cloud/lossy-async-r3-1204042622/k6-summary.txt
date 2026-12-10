@@ -1,0 +1,25 @@
+time="2026-12-04T04:27:23Z" level=warning msg="Legacy env var detected, use --features or K6_FEATURES instead" env=K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM feature=native-histograms lifecycle=deprecated_alias source=env_legacy_alias
+time="2026-12-04T04:27:23Z" level=info msg="Experimental feature enabled" feature=native-histograms lifecycle=experimental
+time="2026-12-04T04:27:23Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=21.09ms min=18.49ms med=20.63ms max=240.03ms p(90)=21.98ms p(95)=22.84ms
+      { expected_response:true }...: avg=21.09ms min=18.49ms med=20.63ms max=240.03ms p(90)=21.98ms p(95)=22.84ms
+    http_req_failed................: 0.00%  0 out of 6001
+    http_reqs......................: 6001   10.001298/s
+
+    EXECUTION
+    iteration_duration.............: avg=21.57ms min=18.86ms med=21.11ms max=240.5ms  p(90)=22.47ms p(95)=23.33ms
+    iterations.....................: 6001   10.001298/s
+    vus............................: 0      min=0         max=1 
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 1.0 MB 1.7 kB/s
+    data_sent......................: 1.6 MB 2.6 kB/s
+
+
+

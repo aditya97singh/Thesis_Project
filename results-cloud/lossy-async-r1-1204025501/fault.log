@@ -1,0 +1,4 @@
+1796353087.053 FAULT_START lossy
+networkchaos.chaos-mesh.org/lossy-link created
+networkchaos.chaos-mesh.org "lossy-link" deleted from bank namespace
+1796353268.486 FAULT_END lossy

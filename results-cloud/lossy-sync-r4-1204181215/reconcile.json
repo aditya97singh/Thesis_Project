@@ -1,0 +1,10 @@
+{
+  "run": "lossy-sync-r4-1204181215",
+  "acked": 5749,
+  "lost": 0,
+  "duplicates": 0,
+  "unbalanced_accounts": 0,
+  "stored_not_acked": 0,
+  "only_on_other_site": 0,
+  "in_doubt_on_other_site": 20
+}

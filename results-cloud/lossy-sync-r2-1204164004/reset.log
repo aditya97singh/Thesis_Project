@@ -1,0 +1,12 @@
+No resources found
+cluster.postgresql.cnpg.io/pg-a annotated
+deployment.apps/payment scaled
+cluster.postgresql.cnpg.io/pg-a condition met
+deployment.apps/payment scaled
+cluster.postgresql.cnpg.io "pg-b" deleted from bank namespace
+No resources found
+cluster.postgresql.cnpg.io/pg-b created
+cluster.postgresql.cnpg.io/pg-b condition met
+cluster.postgresql.cnpg.io/pg-a patched (no change)
+deployment "payment" successfully rolled out
+reset done (sync)

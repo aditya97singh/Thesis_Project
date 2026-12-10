@@ -1,0 +1,14 @@
+{
+  "run": "brownout-sync-r1-1204154235",
+  "alert_PaymentsSLOBreachClient_s": 40.0,
+  "alert_PaymentsSLOBreachServer_s": null,
+  "alert_PrimarySiteDown_s": null,
+  "alert_DBPoolSaturated_s": null,
+  "alert_ReplicationStalled_s": null,
+  "server_p95_fault_max_ms": 49,
+  "server_error_ratio_fault_max": 0.0,
+  "client_p95_fault_max_ms_prom": 353,
+  "pool_saturated_s": 0,
+  "repl_lag_max_s": 0.1,
+  "syncrep_waiting_max": 1
+}

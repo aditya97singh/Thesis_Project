@@ -20,3 +20,10 @@ infra/*.tfstate
 infra/*.tfstate.*
 infra/terraform.tfstate.d/
 infra/cloud.tfvars
+# Cloud results: commit them, but not the raw per-request data (same rule as results/)
+!results-cloud/
+results-cloud/*/k6.csv
+results-cloud/*/console.log
+results-cloud/*/acked.txt
+results-cloud/*/in_db.txt
+results-cloud/*/in_other_db.txt

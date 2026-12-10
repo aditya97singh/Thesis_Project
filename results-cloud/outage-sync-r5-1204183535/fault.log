@@ -1,0 +1,5 @@
+1796409524.622 FAULT_START outage
+networkchaos.chaos-mesh.org/outage created
+cluster.postgresql.cnpg.io/pg-a annotated
+deployment.apps/payment scaled
+1796409705.790 FAULT_END outage

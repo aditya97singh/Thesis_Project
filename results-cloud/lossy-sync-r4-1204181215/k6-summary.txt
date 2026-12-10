@@ -1,0 +1,106 @@
+time="2026-12-04T18:13:32Z" level=warning msg="Legacy env var detected, use --features or K6_FEATURES instead" env=K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM feature=native-histograms lifecycle=deprecated_alias source=env_legacy_alias
+time="2026-12-04T18:13:32Z" level=info msg="Experimental feature enabled" feature=native-histograms lifecycle=experimental
+time="2026-12-04T18:13:32Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:15Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:16Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:18Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:20Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:21Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:22Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:23Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:24Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+time="2026-12-04T18:16:25Z" level=warning msg="Request Failed" error="Post \"http://localhost:8080/payments\": request timeout"
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=130.6ms  min=192.56µs med=35.85ms max=5s    p(90)=48.3ms  p(95)=62.76ms 
+      { expected_response:true }...: avg=46.68ms  min=34.47ms  med=35.89ms max=1.84s p(90)=48.17ms p(95)=49.69ms 
+    http_req_failed................: 10.46% 672 out of 6421
+    http_reqs......................: 6421   10.701642/s
+
+    EXECUTION
+    dropped_iterations.............: 37     0.061667/s
+    iteration_duration.............: avg=253.88ms min=34.87ms  med=36.38ms max=13s   p(90)=49.33ms p(95)=201.54ms
+    iterations.....................: 5963   9.93831/s
+    vus............................: 0      min=0           max=84
+    vus_max........................: 87     min=50          max=87
+
+    NETWORK
+    data_received..................: 1.1 MB 1.8 kB/s
+    data_sent......................: 1.6 MB 2.7 kB/s
+
+
+

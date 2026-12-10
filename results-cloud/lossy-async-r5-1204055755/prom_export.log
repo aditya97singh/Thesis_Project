@@ -1,0 +1,14 @@
+{
+  "run": "lossy-async-r5-1204055755",
+  "alert_PaymentsSLOBreachClient_s": null,
+  "alert_PaymentsSLOBreachServer_s": null,
+  "alert_PrimarySiteDown_s": null,
+  "alert_DBPoolSaturated_s": null,
+  "alert_ReplicationStalled_s": null,
+  "server_p95_fault_max_ms": 25,
+  "server_error_ratio_fault_max": 0.0,
+  "client_p95_fault_max_ms_prom": 44,
+  "pool_saturated_s": 0,
+  "repl_lag_max_s": 5.5,
+  "syncrep_waiting_max": 0
+}

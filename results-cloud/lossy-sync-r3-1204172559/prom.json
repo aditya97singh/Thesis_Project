@@ -1,0 +1,14 @@
+{
+  "run": "lossy-sync-r3-1204172559",
+  "alert_PaymentsSLOBreachClient_s": 45.0,
+  "alert_PaymentsSLOBreachServer_s": 55.0,
+  "alert_PrimarySiteDown_s": 175.0,
+  "alert_DBPoolSaturated_s": null,
+  "alert_ReplicationStalled_s": 190.0,
+  "server_p95_fault_max_ms": 8683,
+  "server_error_ratio_fault_max": 0.0,
+  "client_p95_fault_max_ms_prom": 5137,
+  "pool_saturated_s": 25,
+  "repl_lag_max_s": 1.1,
+  "syncrep_waiting_max": 20
+}
